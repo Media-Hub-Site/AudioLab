@@ -7,6 +7,7 @@ datas = [
 ]
 
 hiddenimports = [
+    'core.updater',
     'PyQt6',
     'PyQt6.QtCore',
     'PyQt6.QtGui',
@@ -18,6 +19,9 @@ hiddenimports = [
     'random',
     'winsound',
 ]
+
+if os.path.isfile('version.json'):
+    datas.append(('version.json', '.'))
 
 a = Analysis(
     ['main.py'],
